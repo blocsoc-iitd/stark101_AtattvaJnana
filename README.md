@@ -1,24 +1,31 @@
-# STARK 101
+# Atattva_Jnana ZK Workshop (Based on STARK101)
 
 ## About
 
-A tutorial for a basic STARK (**S**calable **T**ransparent **AR**gument of **K**nowledge) protocol
-to prove the calculation of a Fibonacci-Square sequence, as designed for StarkWare
-Sessions, and authored by the
-[StarkWare](https://starkware.co) team.
+This repository is adapted from [STARK101](https://starkware.co/stark-101/), originally created by the StarkWare team, and used as the foundation for our Atattva_Jnana Zero-Knowledge (ZK) workshop. The tutorial and code have been modified with additional technical details and examples to suit our workshop’s learning objectives.
 
-Note that it was written assuming that the user has reviewed and understood the presentations at the
-beginning of each part.
+**Note:** The original STARK101 content is credited to StarkWare. This fork introduces new explanations, exercises, and technicalities relevant to our workshop.
 
-### Video Lessons
+## Recorded Lectures
 
-This tutorial has a series of videos
-[available here](https://starkware.co/stark-101/)
-to review. Slides and links (to this repositories' content) are also included.
+Watch the recorded lectures for this workshop on YouTube: [Atattva_Jnana ZK Workshop Lectures](https://youtube.com/playlist?list=PLQpVqrgJuYd3NXvCWR6lvl8KOqCH2MSvt&si=0QrcEcAi6Ecs3wNM)
 
-## Run Online
+## What are zk-STARKs?
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/starkware-industries/stark101/master?urlpath=lab%2Ftree%2Ftutorial%2FNotebookTutorial.ipynb)
+zk-STARKs (**Zero-Knowledge Scalable Transparent ARguments of Knowledge**) are cryptographic proofs that allow one party (the prover) to convince another party (the verifier) that a computation was performed correctly, without revealing any details about the computation itself. zk-STARKs are highly scalable, post-quantum secure, and do not require a trusted setup, making them ideal for privacy-preserving applications in blockchain and beyond.
+
+
+### Video Lessons (Original STARK101)
+
+The original STARK101 tutorial has a series of videos [available here](https://starkware.co/stark-101/) to review. Slides and links (to this repositories' content) are also included.
+
+
+## Workshop Structure
+
+- Interactive Jupyter notebooks and Python scripts for hands-on learning.
+- Slides and video lessons from STARK101, supplemented with our own material.
+- Focus on the Fibonacci-Square sequence and STARK proof construction, with extra context and commentary.
+
 
 ## Run Locally
 
@@ -26,10 +33,10 @@ to review. Slides and links (to this repositories' content) are also included.
 2. `cd tutorial`
 3. `jupyter lab NotebookTutorial.ipynb`
 
+
 ## Math Background
 
-During the tutorial you’ll generate a STARK proof for the 1023<sup>rd</sup> element of the
-FibonacciSq sequence over a finite field. In this section, we explain what this last sentence means.
+During the workshop you’ll generate a STARK proof for the 1023<sup>rd</sup> element of the FibonacciSq sequence over a finite field. In this section, we explain what this last sentence means.
 
 ### Finite Fields
 
@@ -70,36 +77,6 @@ the Prover will not be able to generate a valid proof (even if it deviates from 
 
 STARK is a specific protocol which describes the structure of such proof and defines what the Prover
 and Verifier have to do.
-
-### Some Other Things You Should Know
-
-We recommend you take a look at our [STARK math blog
-posts](https://medium.com/starkware/tagged/stark-math) (Arithmetization
-[I](https://medium.com/starkware/arithmetization-i-15c046390862) &
-[II](https://medium.com/starkware/arithmetization-ii-403c3b3f4355) specifically). You don’t need to
-read them thoroughly before running through the tutorial, but it can give you better context on what
-things you can create proofs for, and what a STARK proof looks like. You should definitely give them
-a read after you have completed this tutorial in full.
-
-### Division of Polynomials
-
-For every two polynomials _f_ ( _x_ ) and _g_ ( _x_ ), there exist two polynomials _q_ ( _x_ ) and
-_r_ ( _x_) called the quotient and remainder of the division _f_ ( _x_ ) by _g_ ( _x_ ). They
-satisfy _f_ ( _x_ ) = _g_ ( _x_ ) \* _q_ ( _x_ ) + _r_ ( _x_ ) and the degree of _r_ ( _x_ ) is
-smaller than the degree of _g_ ( _x_ ).
-
-For example, if _f_ ( _x_ ) = _x_<sup>3</sup> + _x_ + 1 and _g_ ( _x_ ) = _x_<sup>2</sup> + 1 then
-_q_ ( _x_ ) = _x_ and _r_ ( _x_ ) = 1. Indeed, _x_<sup>3</sup> + _x_ + 1 = ( _x_<sup>2</sup> + 1 )
-\* _x_ + 1.
-
-### Roots of Polynomials
-
-When a polynomial satisfies _f_ (_a_) = 0 for some specific value a (we say that _a_ is a root of _f_
-), we don’t have remainder (_r_ ( _x_ ) = 0) when dividing it by (_x_ - _a_) so we can write _f_ (
-_x_ ) = (_x_ - _a_) \* _q_ ( _x_ ), and deg( _q_ ) = deg( _f_ ) - 1. A similar fact is true for _k_
-roots. Namely, if _a_<sub>_i_</sub> is a root of _f_ for all _i_ = 1, 2, …, _k_, then there exists a
-polynomial _q_ of degree deg(_f_) - _k_ for which _f_ ( _x_ ) = ( _x_ - _a_<sub>1</sub> )( _x_ -
-_a_<sub>2</sub> ) … ( _x_ - _a_<sub>_k_</sub> ) \* _q_ ( _x_ ) .
 
 ### Want to Know More?
 
